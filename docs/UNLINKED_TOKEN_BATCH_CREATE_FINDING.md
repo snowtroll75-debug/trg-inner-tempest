@@ -9,6 +9,7 @@
 - **Effect:** the client that made them shows them, but the server then reports the token as having no changes of its own at all. After a reload the token shows none of them.
 - **Nothing is lost.** The next change of any kind to that token's actor brings them all back.
 - **Where it comes from:** no TRG Prime or module code wrote to the token during the call, so I believe this is Foundry's own handling. I could not read Foundry's server code to confirm it.
+- **Confirmed in play:** overlapping ally auras on newly placed unlinked creatures end up doubled after a reload. See "Confirmed in play".
 
 ## What I ran
 
@@ -36,18 +37,34 @@ While the token was in that state, these hooks did not fire: `preUpdateToken`, `
 
 My test put an old Powerful Fists and an old Brawler on a fresh unlinked token in one call. After each reload the token read as empty. Later I renamed the token's actor for another check, and on the next reload all the copies were there, and had been corrected by the start-up pass.
 
-## Where the system could meet it in play
+## Confirmed in play (28 November 2026, later the same day)
 
-Not tested through a real action. The core creates items and effects in batches in many places, for example a grant that adds several abilities at once, or a spell that lays several effect rows on a target. If that is the first change ever made to an unlinked creature's token:
-- during the session everything looks right;
-- after a reload the token shows none of them, until something else changes on that token (damage, a condition, an edit);
-- a grant pressed again in that window could then appear twice once the first set returns.
+The exposure is real. The system reaches it by itself, with no script of mine in the action.
 
-A token that has taken any change before (damage, a renamed copy, one item) is not affected.
+**The precondition, stated more exactly.** A newly placed unlinked token has no stored changes on the server at all. A single item or effect created on it brings them into being; a batch of two or more does not.
+
+**The case that fails: overlapping ally auras.** Three Fiends & Fables creatures were imported from the compendium unchanged and placed next to each other as unlinked tokens, as a GM would: an Archangel, a Virtue and a Guardian. Each stands in the other two's ally auras.
+1. **On placing them,** the core's ally-aura pass gave each token its two aura effects in one call. The GM's client showed them. The server reported no stored changes for any of the three.
+2. **After a reload,** the three tokens came back with no aura effects, and the pass created the two again on each. The server still reported nothing.
+3. **After 1 point of damage to the Guardian,** the server returned four aura effects on it: Archangel Aura twice and Inspiring Aura twice.
+4. **After another reload,** the Guardian showed all four. The pass did not remove the extra pair.
+- Each reload before the next change to a token adds one more hidden pair.
+- I did not check whether the doubled effects change any number. Inspiring Aura is a +1 status bonus to attack, and status bonuses do not stack, so I expect not for these three; an untyped aura bonus would stack.
+
+**A case that looks the same and is safe: Change Shape.** A Huanling (unlinked, newly placed) used Huanling Shifting to take Tiger form. The form's two granted abilities were created in one call, as the first change to the token, but the form then writes its effect and its Strikes straight after. The server held everything, and after a reload the form, both abilities, the Large size and the hit points were all there.
+
+**So the rule is:** a batch is only a problem when it is the first change to a newly placed unlinked token and nothing else is written to that token before the next reload.
+
+**Where else the code batches.** Read from the source, not run:
+- Core: ward zones (a token inside two ward regions at once), a spell's granted items, the spellbook, charged weapon forms, a companion's items, and undoing a modifier transaction. Conditions, critical injuries and ordinary spell effects are created one at a time and are not affected.
+- Inner Tempest: Dragon Companion items and two archetype grants. Pillars of Faith: a class grant and item lights.
+- Fiends & Fables, the Codex and Vhalendar were not read.
 
 ## Options, for Graham to decide
 
-1. Leave it, as a known Foundry behaviour.
-2. Confirm it through one real action (a multi-effect spell on a fresh unlinked creature, then reload), so the exposure is known and not assumed.
-3. Guard it in the core: before a batch create on an unlinked token with no changes of its own, make the first row alone and the rest after it.
-4. Report it to Foundry, with the table above.
+1. **Guard it in the core, in one place.** Before any batch create on an unlinked token's actor, create the first row alone and the rest after it. This covers every site above, the modules included, without touching each one. This is the option I would take.
+2. **Fix the ally-aura pass only,** the one case seen to fail, and leave the rest.
+3. **Report it to Foundry** with the table above, alongside either fix.
+4. **Leave it.**
+
+Not yet done under any option: repairing tokens in a live world that already hold doubled aura effects.
