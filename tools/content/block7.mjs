@@ -84,8 +84,8 @@ const DISCIPLE_FEATS = "While you have this archetype, class feats with the Disc
 
 const ARCHETYPES = [
   A("Brawler", { prerequisites: "Non-Disciple",
-    how: `your unarmed attacks deal 1d6 with Versatile B; at BAB 3 and every 3 after, +1 to the total; magical at BAB 3, cold iron and silver at 8, adamantine at 16 — all applied for you, as the Disciple's Powerful Fists are. ${DISCIPLE_FEATS} Progression: character level 10 (Graham's B7-2).`,
-    flags: { unarmedDamage: { die: "1d6", versatile: "B", perBAB: { every: 3, value: 1 }, countsAs: { magical: 3, "cold iron": 8, silver: 8, adamantine: 16 }, label: "Powerful Fists (Brawler)" }, classFeatAccess: ["Disciple"] } }),
+    how: `your unarmed attacks deal 1d6 bludgeoning by default, with subdual as the Versatile choice on each Strike; at BAB 3 and every 3 after, +1 to the total; magical at BAB 3, cold iron and silver at 8, adamantine at 16 — all applied for you, as the Disciple's Powerful Fists are. ${DISCIPLE_FEATS} Progression: character level 10 (Graham's B7-2).`,
+    flags: { unarmedDamage: { die: "1d6", versatile: "B", versatileDefault: true, perBAB: { every: 3, value: 1 }, countsAs: { magical: 3, "cold iron": 8, silver: 8, adamantine: 16 }, label: "Powerful Fists (Brawler)" }, classFeatAccess: ["Disciple"] } }),
   A("Formbinder", { traits: "Kensai", prerequisites: "BAB +2",
     how: "Combat Form's Use, while you hold one form, asks whether to add the new form beside it or replace it: two forms held as one stance, the second activated through Combat Form as usual, and one form activated each turn. Where both forms give a bonus to the same thing (the same check, the same save, your DB), only the greater applies, worked out roll by roll. A Blended Form fills both places (Graham's B7-7). You also know Twin Dragon, entered through Combat Form like your other forms.",
     grantedAbilities: "Twin Dragon" }),

@@ -131,6 +131,13 @@ equal("B …Brawler's \"Level +10\" is character level 10 (B7-2); Inner Adept's 
   const fists = unarmed.unarmedProfile({ natural: true, category: "Unarmed", damageType: "subdual", damage: "1d4" }, rows, 9);
   equal("B Brawler's fists: 1d6, Versatile B, +3 at BAB 9, magical, cold iron and silver", [fists?.damage, fists?.versatile, fists?.flat, fists?.magical, fists?.materials], ["1d6", "B", 3, true, ["cold iron", "silver"]]);
   equal("B …and nothing on a sword", unarmed.unarmedProfile({ group: "sword", damage: "1d8" }, rows, 9), null);
+  // BLUDGEONING BY DEFAULT (1.1.2, on TRG Prime 3.721.0; Graham, 28 November 2026), as the Disciple's.
+  equal("B …Brawler's fists deal bludgeoning by default, as Powerful Fists do", [byName.Brawler.flags["trg-prime"].unarmedDamage.versatileDefault, fists?.versatileDefault], [true, true]);
+  ok("B …and its card says so", byName.Brawler.system.description.includes(auto3.NEW_BRAWLER_LINE) && !byName.Brawler.system.description.includes(auto3.OLD_BRAWLER_LINE));
+  {
+    const oldBrawler = { name: "Brawler", system: { description: byName.Brawler.system.description.replace(auto3.NEW_BRAWLER_LINE, auto3.OLD_BRAWLER_LINE) }, flags: { "trg-prime": { unarmedDamage: (({ versatileDefault, ...rest }) => rest)(byName.Brawler.flags["trg-prime"].unarmedDamage) } } };
+    equal("B …a Brawler taken before 1.1.2 is given the default and the pack's sentence", auto3.powerfulFistsUpdate(oldBrawler), { "flags.trg-prime.unarmedDamage.versatileDefault": true, "system.description": byName.Brawler.system.description });
+  }
   const at = (bab) => unarmed.unarmedProfile({ natural: true, category: "Unarmed", damageType: "subdual", damage: "1d4" }, rows, bab);
   equal("B …magical from BAB 3, not before; adamantine at 16", [at(2)?.magical, at(3)?.magical, at(15)?.materials, at(16)?.materials], [false, true, ["cold iron", "silver"], ["cold iron", "silver", "adamantine"]]);
 }
@@ -443,8 +450,8 @@ ok("E Flurry of Blows reaches a declared weapon", /\.filter\(\(i\) => abilityStr
 }
 
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "module.json"), "utf8"));
-equal("E the module is 1.1.1, built for 3.712.2", [manifest.version, manifest.relationships.systems[0].compatibility.minimum], ["1.1.1", "3.712.2"]);
-ok("E the script refuses an older system", script.includes('const REQUIRED_SYSTEM = "3.712.2";'));
+equal("E the module is 1.1.2, built for 3.721.0", [manifest.version, manifest.relationships.systems[0].compatibility.minimum], ["1.1.2", "3.721.0"]);
+ok("E the script refuses an older system", script.includes('const REQUIRED_SYSTEM = "3.721.0";'));
 {
   const [sa, sb] = String(systemJson.version).split(".").map(Number);
   ok("E the system at TRG_PRIME_ROOT is 3.671.0 or later", sa > 3 || (sa === 3 && sb >= 671), systemJson.version);
@@ -457,7 +464,7 @@ equal("E the packs carry Block 7: the twenty archetypes in it-feats, the seven a
   ok("E the built packs hold them (build-packs ran)", B7.BLOCK7_FEATS.every((d) => files.some((f) => f.endsWith(`_${d._id}.json`))));
 }
 
-const EXPECTED = 228;
+const EXPECTED = 231;
 equal("Z the suite ran every check it is meant to", checks + 1, EXPECTED);
 if (failures.length) { console.log(`verify-block7: ${checks} checks — ${failures.length} FAILED\n`); for (const x of failures) console.log(`  ✗ ${x}`); process.exitCode = 1; }
 else console.log(`verify-block7: ${checks} checks — all green.`);

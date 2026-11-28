@@ -263,6 +263,53 @@ export function shadowyStanceFlags() {
   };
 }
 
+/**
+ * POWERFUL FISTS DEAL BLUDGEONING BY DEFAULT (1.1.2, on TRG Prime 3.721.0;
+ * Graham, 28 November 2026: "most characters will always choose Bludgeoning
+ * as default damage … make Bludgeoning the default and Subdual the
+ * versatile option"). The pack's Powerful Fists and the Brawler declare
+ * `unarmedDamage.versatileDefault: true`; a character who took either
+ * before 1.1.2 holds a copy without it.
+ *
+ * What to write on such a copy, or null: an item whose `unarmedDamage`
+ * gives the fists Versatile B under a Powerful Fists label and has never
+ * said either way. A copy set to `false` by hand is left alone — that is a
+ * GM's choice for one character. The description's own sentence about the
+ * choice is brought into step where it is still the pack's old one.
+ *
+ * @param {object} item an owned item (or its plain data)
+ * @returns {null|object} the update
+ */
+export const OLD_FISTS_LINE = "offers bludgeoning in place of subdual (Versatile B)";
+export const NEW_FISTS_LINE = "deals bludgeoning damage by default; subdual is the Versatile choice, offered on each Strike (Graham, 28 November 2026)";
+export const OLD_BRAWLER_LINE = "your unarmed attacks deal 1d6 with Versatile B;";
+export const NEW_BRAWLER_LINE = "your unarmed attacks deal 1d6 bludgeoning by default, with subdual as the Versatile choice on each Strike;";
+export function powerfulFistsUpdate(item) {
+  const row = item?.flags?.["trg-prime"]?.unarmedDamage;
+  if (!row || typeof row !== "object" || Array.isArray(row)) return null;
+  if (String(row.versatile ?? "").trim().toUpperCase() !== "B") return null;
+  if (!norm(row.label).startsWith("powerful fists")) return null;
+  if (row.versatileDefault !== undefined) return null;
+  const update = { "flags.trg-prime.unarmedDamage.versatileDefault": true };
+  const description = String(item?.system?.description ?? "");
+  const next = description.replace(OLD_FISTS_LINE, NEW_FISTS_LINE).replace(OLD_BRAWLER_LINE, NEW_BRAWLER_LINE);
+  if (next !== description) update["system.description"] = next;
+  return update;
+}
+
+/** Bring one character's Powerful Fists into step (the acting GM, at start-up). Writes nothing when nothing is owed. */
+export async function reconcilePowerfulFists(actor) {
+  if (!actor || actor.documentName !== "Actor") return 0;
+  let changed = 0;
+  for (const item of Array.from(actor.items ?? [])) {
+    const update = powerfulFistsUpdate(item);
+    if (!update) continue;
+    await item.update(update);
+    changed += 1;
+  }
+  return changed;
+}
+
 /** Is this item a Strike that counts as unarmed (the fists, a gauntlet, a Monastic weapon)? */
 export function flurryWeapon(item) {
   if (item?.type !== "weapon") return false;

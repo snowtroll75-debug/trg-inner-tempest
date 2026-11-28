@@ -8,7 +8,7 @@
  * `trgPrime.registerContent` hook TRG Prime fires from its own `init`.
  */
 import { registerContent } from "../module/registration.mjs";
-import { onDamageApplied, onTurnEndedFlame, onPreCreateSpell, onPathCreated, registerBlock3Socket } from "../module/block3-automations.mjs";
+import { onDamageApplied, onTurnEndedFlame, onPreCreateSpell, onPathCreated, registerBlock3Socket, reconcilePowerfulFists } from "../module/block3-automations.mjs";
 import { bindCardButtons, onActionResolved } from "../module/automations.mjs";
 import {
   onStrikeResolved, onStrikeRolled, onAmbushDealt, onDamageAppliedB4, onTurnEndedB4, onCombatDeletedB4,
@@ -30,7 +30,7 @@ import {
 } from "../module/skill-action-automations.mjs";
 
 const MODULE_ID = "trg-inner-tempest";
-const REQUIRED_SYSTEM = "3.712.2";
+const REQUIRED_SYSTEM = "3.721.0";
 
 Hooks.on("trgPrime.registerContent", (api) => {
   registerContent(api, MODULE_ID);
@@ -172,6 +172,13 @@ Hooks.once("ready", () => {
     // 0.7.0 (B6-8): a Mystic's Path-stamped innate spells take its Metamagic feats.
     (async () => { for (const actor of game.actors ?? []) await reconcileB6Actor(actor); })()
       .catch((err) => console.warn("Inner Tempest | bringing Mystics into step (0.7.0)", err));
+    // 1.1.2: Powerful Fists (and the Brawler's) taken before 1.1.2 deal
+    // bludgeoning by default, as the pack's now do. World actors and the
+    // unlinked tokens of every scene.
+    (async () => {
+      for (const actor of game.actors ?? []) await reconcilePowerfulFists(actor);
+      for (const scene of game.scenes ?? []) for (const token of scene.tokens ?? []) if (!token.actorLink && token.actor) await reconcilePowerfulFists(token.actor);
+    })().catch((err) => console.warn("Inner Tempest | Powerful Fists' default (1.1.2)", err));
     // 0.10.0: the Appendix's age categories on every creature with an age.
     reconcileAllAging().catch((err) => console.warn("Inner Tempest | aging (0.10.0)", err));
     // 1.0.0: every dragon companion in step with the Dragon Companion Table.

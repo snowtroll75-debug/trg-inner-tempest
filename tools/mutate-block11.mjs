@@ -106,9 +106,9 @@ const MUTATIONS = [
   // F — wiring and versions
   { name: "Block 11 is never registered", file: REG, from: "  registerBlock11(api, moduleId);\n}", to: "}" },
   { name: "the Tumble is never heard", file: SCRIPT, from: "Hooks.on(\"trgPrimeActionResolved\", (ctx) => { onActionResolvedB11(ctx)", to: "Hooks.on(\"trgPrimeActionAttempt\", (ctx) => { onActionResolvedB11(ctx)" },
-  { name: "the module accepts 3.674.2", file: SCRIPT, from: "const REQUIRED_SYSTEM = \"3.712.2\";", to: "const REQUIRED_SYSTEM = \"3.674.2\";" },
-  { name: "the manifest accepts 3.674.2", file: MANIFEST, from: "\"minimum\": \"3.712.2\"", to: "\"minimum\": \"3.674.2\"" },
-  { name: "the manifest says 1.0.5", file: MANIFEST, from: "\"version\": \"1.1.1\"", to: "\"version\": \"1.0.5\"" },
+  { name: "the module accepts 3.674.2", file: SCRIPT, from: "const REQUIRED_SYSTEM = \"3.721.0\";", to: "const REQUIRED_SYSTEM = \"3.674.2\";" },
+  { name: "the manifest accepts 3.674.2", file: MANIFEST, from: "\"minimum\": \"3.721.0\"", to: "\"minimum\": \"3.674.2\"" },
+  { name: "the manifest says 1.0.5", file: MANIFEST, from: "\"version\": \"1.1.2\"", to: "\"version\": \"1.0.5\"" },
   { name: "the art map forgets Vaulting Momentum", file: ART, from: "\"CPjiXV0YcTudPaGt\": \"modules/trg-inner-tempest/assets/feats/general.png\"", to: "\"CPjiXV0YcTudPaGt\": \"modules/trg-inner-tempest/assets/feats/class.png\"" }
 ];
 

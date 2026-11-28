@@ -36,6 +36,10 @@ const MUTATIONS = [
   { name: "FA-22: the Mystic gains the Archer", file: REG, from: "  Mystic: Object.freeze([\"Mastermind\", \"Runemage\"]),", to: "  Mystic: Object.freeze([\"Mastermind\", \"Runemage\", \"Archer\"])," },
   { name: "FA-22: the Ghostwalker is not the Disciple's twin", file: REG, from: "  Ghostwalker: Object.freeze([\"Assassin\", \"Mastermind\"]),", to: "  Ghostwalker: Object.freeze([\"Mastermind\"])," },
   // B — the declarations the system reads
+  // 1.1.2 — bludgeoning by default (Graham, 28 November 2026)
+  { name: "Brawler's fists forget their default", file: C, from: "versatile: \"B\", versatileDefault: true, perBAB", to: "versatile: \"B\", perBAB" },
+  { name: "Brawler's card still says Versatile B only", file: C, from: "your unarmed attacks deal 1d6 bludgeoning by default, with subdual as the Versatile choice on each Strike;", to: "your unarmed attacks deal 1d6 with Versatile B;" },
+  { name: "an old Brawler keeps its old sentence", file: B3, from: "const next = description.replace(OLD_FISTS_LINE, NEW_FISTS_LINE).replace(OLD_BRAWLER_LINE, NEW_BRAWLER_LINE);", to: "const next = description.replace(OLD_FISTS_LINE, NEW_FISTS_LINE);" },
   { name: "Brawler's fists are 1d4", file: C, from: "unarmedDamage: { die: \"1d6\", versatile: \"B\",", to: "unarmedDamage: { die: \"1d4\", versatile: \"B\"," },
   { name: "Brawler's fists turn magical at BAB 5", file: C, from: "countsAs: { magical: 3, \"cold iron\": 8, silver: 8, adamantine: 16 }, label: \"Powerful Fists (Brawler)\" }", to: "countsAs: { magical: 5, \"cold iron\": 8, silver: 8, adamantine: 16 }, label: \"Powerful Fists (Brawler)\" }" },
   { name: "Brawler opens no Disciple feats (B7-3)", file: C, from: "label: \"Powerful Fists (Brawler)\" }, classFeatAccess: [\"Disciple\"] } }),", to: "label: \"Powerful Fists (Brawler)\" } } })," },
@@ -147,8 +151,8 @@ const MUTATIONS = [
   { name: "a Strike after Drawn Verdict still owes the sheathe", file: A, from: "  if (!dv || dv.further || !combat || !combatant) return false;", to: "  if (!dv || !combat || !combatant) return false;" },
   { name: "a form's own Use replaces the held form unasked (live test)", file: B4, from: "      return enterChosenForm(actor, [name]);", to: "      return enterForm(actor, [name]);" },
   // versions
-  { name: "the module is 0.8.0", file: MANIFEST, from: "\"version\": \"1.1.1\"", to: "\"version\": \"0.8.0\"" },
-  { name: "the module takes TRG Prime 3.670.1", file: SCRIPT, from: "const REQUIRED_SYSTEM = \"3.712.2\";", to: "const REQUIRED_SYSTEM = \"3.670.1\";" }
+  { name: "the module is 0.8.0", file: MANIFEST, from: "\"version\": \"1.1.2\"", to: "\"version\": \"0.8.0\"" },
+  { name: "the module takes TRG Prime 3.670.1", file: SCRIPT, from: "const REQUIRED_SYSTEM = \"3.721.0\";", to: "const REQUIRED_SYSTEM = \"3.670.1\";" }
 ];
 
 const originals = new Map();

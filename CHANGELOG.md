@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.2 — 28 Nov 2026 (Powerful Fists deal bludgeoning by default)
+
+Needs **TRG Prime 3.721.0**. See `docs/RELEASE_NOTES_1.1.2.md`. Asked for by Graham.
+
+- **Powerful Fists** (Disciple) and the **Brawler's** Powerful Fists: an Unarmed Strike deals **bludgeoning** unless told otherwise, and **subdual** is the Versatile choice. The Strike's question is unchanged; its order and its ticked answer are turned round.
+- **The damage button** on the Unarmed Strike now asks the same question. It dealt subdual and asked nothing.
+- **Characters who already hold either** are brought into step when the GM's client starts. A copy a GM has set by hand is left alone.
+- **Harness:** `verify-block3` 1051 checks, `mutate-block3` 122 mutations; `verify-block7` 231; every block re-pinned to 1.1.2 / 3.721.0.
+
 ## 1.1.1 — 24 Nov 2026 (Gymnast rulings; Offensive Momentum fixed)
 
 Needs **TRG Prime 3.712.2**. See `docs/RELEASE_NOTES_1.1.1.md`.

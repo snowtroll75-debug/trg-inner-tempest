@@ -263,6 +263,33 @@ const FISTS = { natural: true, category: "unarmed", damageType: "subdual", damag
 const prof0 = up.unarmedProfile(FISTS, fistsRows, 0);
 equal("B Powerful Fists at BAB 0: the fists roll 1d6 and gain Versatile B, nothing else yet", prof0 && [prof0.damage, prof0.versatile, prof0.flat, prof0.magical, prof0.materials], ["1d6", "B", 0, false, []]);
 equal("B …BAB 2: still no flat damage", up.unarmedProfile(FISTS, fistsRows, 2).flat, 0);
+// BLUDGEONING BY DEFAULT (1.1.2, on TRG Prime 3.721.0; Graham, 28 November 2026).
+{
+  const atk = await import(sys("module", "combat", "attack.mjs"));
+  const view = up.withUnarmedProfile(FISTS, prof0);
+  equal("B …Powerful Fists declares its Versatile type as the default (Graham, 28 Nov 2026)", [F(classAbilityOf("Powerful Fists", "Disciple")).unarmedDamage.versatileDefault, prof0.versatileDefault], [true, true]);
+  equal("B …so a Strike offers bludgeoning first, as the normal type, and subdual as the Versatile one", sto.strikeTypeChoices(view, [], atk.extractVersatileType(view.traits)), [{ type: "bludgeoning", source: "normal" }, { type: "subdual", source: "Versatile" }]);
+  equal("B …the fists are still the subdual Unarmed Strike the Flurry and every unarmed rule look for", [view.damageType, up.isUnarmedStrike(view)], ["subdual", true]);
+  ok("B …and the card says so", /deals bludgeoning damage by default; subdual is the Versatile choice, offered on each Strike/.test(classAbilityOf("Powerful Fists", "Disciple").system.description) && !classAbilityOf("Powerful Fists", "Disciple").system.description.includes(auto3.OLD_FISTS_LINE));
+  // A CHARACTER WHO TOOK IT BEFORE 1.1.2 holds a copy without the default.
+  const pack = classAbilityOf("Powerful Fists", "Disciple");
+  const oldCopy = { name: "Powerful Fists", system: { description: pack.system.description.replace(auto3.NEW_FISTS_LINE, auto3.OLD_FISTS_LINE) }, flags: { "trg-prime": { unarmedDamage: (({ versatileDefault, ...rest }) => rest)(F(pack).unarmedDamage) } } };
+  ok("B …the fixture is the 1.1.1 copy", oldCopy.system.description.includes(auto3.OLD_FISTS_LINE) && !("versatileDefault" in oldCopy.flags["trg-prime"].unarmedDamage));
+  equal("B …a copy taken before 1.1.2 is given the default and the pack's sentence", auto3.powerfulFistsUpdate(oldCopy), { "flags.trg-prime.unarmedDamage.versatileDefault": true, "system.description": pack.system.description });
+  equal("B …a copy whose text was rewritten by hand is given the default and keeps its text", auto3.powerfulFistsUpdate({ ...oldCopy, system: { description: "<p>My own words.</p>" } }), { "flags.trg-prime.unarmedDamage.versatileDefault": true });
+  equal("B …the pack's own copy, and one set either way by hand, are left alone", [auto3.powerfulFistsUpdate(pack), auto3.powerfulFistsUpdate({ ...oldCopy, flags: { "trg-prime": { unarmedDamage: { ...oldCopy.flags["trg-prime"].unarmedDamage, versatileDefault: false } } } })], [null, null]);
+  equal("B …nothing else is touched: another label, another letter, no declaration", [
+    auto3.powerfulFistsUpdate({ flags: { "trg-prime": { unarmedDamage: { die: "1d6", versatile: "B", label: "Iron Hands" } } } }),
+    auto3.powerfulFistsUpdate({ flags: { "trg-prime": { unarmedDamage: { die: "1d6", versatile: "P", label: "Powerful Fists" } } } }),
+    auto3.powerfulFistsUpdate({ flags: { "trg-prime": { unarmedDamage: { die: "1d6", label: "Powerful Fists" } } } }),
+    auto3.powerfulFistsUpdate({ name: "Powerful Fists", flags: {} }), auto3.powerfulFistsUpdate(null)], [null, null, null, null, null]);
+  const scriptSrc = fs.readFileSync(path.join(ROOT, "scripts", "inner-tempest.mjs"), "utf8");
+  ok("B …characters are brought into step at start-up by the acting GM, unlinked tokens too",
+    /for \(const actor of game\.actors \?\? \[\]\) await reconcilePowerfulFists\(actor\);\n      for \(const scene of game\.scenes \?\? \[\]\) for \(const token of scene\.tokens \?\? \[\]\) if \(!token\.actorLink && token\.actor\) await reconcilePowerfulFists\(token\.actor\);/.test(scriptSrc)
+    && scriptSrc.indexOf("reconcilePowerfulFists(actor)") > scriptSrc.indexOf("if (game.user === game.users?.activeGM) {"));
+  const a3 = fs.readFileSync(path.join(ROOT, "module", "block3-automations.mjs"), "utf8");
+  ok("B …and a second pass writes nothing", /const update = powerfulFistsUpdate\(item\);\n    if \(!update\) continue;\n    await item\.update\(update\);/.test(a3));
+}
 const prof3 = up.unarmedProfile(FISTS, fistsRows, 3);
 equal("B …BAB 3: +1 total damage, magical", [prof3.flat, prof3.magical, prof3.materials], [1, true, []]);
 const prof8 = up.unarmedProfile(FISTS, fistsRows, 8);
@@ -552,8 +579,8 @@ const sc = Number(String(systemJson.version).split(".")[2]);
 // THE PIN MOVES WITH EACH BLOCK (re-anchored at 0.5.0, Block 4 on 3.668.0; at 0.5.1 on 3.668.1; at 0.6.0, Block 5 on 3.669.0).
 ok("F the system at TRG_PRIME_ROOT is 3.669.0 or later", sa > 3 || (sa === 3 && sb >= 669), systemJson.version);
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "module.json"), "utf8"));
-equal("F the module is 1.1.1, built for 3.712.2", [manifest.version, manifest.relationships.systems[0].compatibility.minimum], ["1.1.1", "3.712.2"]);
-ok("F the script refuses an older system", script.includes('const REQUIRED_SYSTEM = "3.712.2";'));
+equal("F the module is 1.1.2, built for 3.721.0", [manifest.version, manifest.relationships.systems[0].compatibility.minimum], ["1.1.2", "3.721.0"]);
+ok("F the script refuses an older system", script.includes('const REQUIRED_SYSTEM = "3.721.0";'));
 for (const [name, ext] of [["it-classes", "classes"], ["it-spells", "spells"]]) {
   const entry = manifest.packs.find((p) => p.name === name);
   ok(`F module.json declares ${name} extending ${ext}`, entry?.flags?.["trg-prime"]?.extends === ext && entry?.path === `packs/${name}` && entry?.type === "Item");
@@ -576,7 +603,7 @@ ok("F every Block 3 id is unique", new Set(ALL.map((d) => d._id)).size === ALL.l
 
 // A check that silently stopped running (a loop over an empty list, a
 // section the book extract lost) shows here.
-const EXPECTED = 1040;
+const EXPECTED = 1051;
 equal("Z the suite ran every check it is meant to", checks + 1, EXPECTED);
 if (failures.length) { console.log(`verify-block3: ${checks} checks — ${failures.length} FAILED\n`); for (const f of failures) console.log(`  ✗ ${f}`); process.exitCode = 1; }
 else console.log(`verify-block3: ${checks} checks — all green.`);

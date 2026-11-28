@@ -125,8 +125,8 @@ const DISCIPLE_ITEMS = [
   classAbility({
     name: "Powerful Fists", sourceClass: DISCIPLE,
     description: auto("You know how to wield your fists as deadly weapons. The damage of your unarmed attacks is 1d6 rather than the usual 1d4 inflicted by an unarmed attack. Additionally, your unarmed attacks gain the versatile bludgeoning trait.\n\nAs you become more experienced, the amount of damage that you inflict with your unarmed strikes also increases. When your BAB becomes 3 and for every 3 it increases thereafter you inflict an additional point of total unarmed damage.\n\nBe aware that this is total unarmed damage and not base. Your base damage die still increase in the usual way.\n\nFinally, your unarmed strikes also gain the ability to overcome various damage types as your combat prowess increases. When your BAB reaches 3, your strikes class as magical. When your BAB reaches 8 your unarmed strikes are treated as cold iron and silver and at BAB 16 they are treated as adamantine.",
-      "your Unarmed Strike rolls 1d6 and offers bludgeoning in place of subdual (Versatile B). Every Strike that counts as unarmed (the fists, or a weapon with the Monastic trait) adds +1 total damage per 3 BAB, counts as magical from BAB 3, as cold iron and silver from BAB 8 and as adamantine from BAB 16."),
-    flags: { unarmedDamage: { die: "1d6", versatile: "B", perBAB: { every: 3, value: 1 }, countsAs: { magical: 3, "cold iron": 8, silver: 8, adamantine: 16 }, label: "Powerful Fists" } }
+      "your Unarmed Strike rolls 1d6 and deals bludgeoning damage by default; subdual is the Versatile choice, offered on each Strike (Graham, 28 November 2026). Every Strike that counts as unarmed (the fists, or a weapon with the Monastic trait) adds +1 total damage per 3 BAB, counts as magical from BAB 3, as cold iron and silver from BAB 8 and as adamantine from BAB 16."),
+    flags: { unarmedDamage: { die: "1d6", versatile: "B", versatileDefault: true, perBAB: { every: 3, value: 1 }, countsAs: { magical: 3, "cold iron": 8, silver: 8, adamantine: 16 }, label: "Powerful Fists" } }
   }),
   classAbility({
     name: "Disciple's Dodge", sourceClass: DISCIPLE,

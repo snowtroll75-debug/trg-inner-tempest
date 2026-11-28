@@ -57,6 +57,18 @@ const MUTATIONS = [
   { name: "Breath of the Dragon deals d6s", file: C, from: "baseDamage: \"1d8\", damage: { formula: \"8d8\", type: \"fire\" },", to: "baseDamage: \"1d6\", damage: { formula: \"8d8\", type: \"fire\" }," },
   // B — the declarations the system reads
   { name: "Powerful Fists rolls 1d8", file: C, from: "unarmedDamage: { die: \"1d6\", versatile: \"B\"", to: "unarmedDamage: { die: \"1d8\", versatile: \"B\"" },
+  // 1.1.2 — bludgeoning by default (Graham, 28 November 2026)
+  { name: "Powerful Fists forgets its default", file: C, from: "versatile: \"B\", versatileDefault: true, perBAB", to: "versatile: \"B\", perBAB" },
+  { name: "Powerful Fists' card still offers bludgeoning in place of subdual", file: C, from: "deals bludgeoning damage by default; subdual is the Versatile choice, offered on each Strike (Graham, 28 November 2026)", to: "offers bludgeoning in place of subdual (Versatile B)" },
+  { name: "an old copy is not given the default", file: A, from: "const update = { \"flags.trg-prime.unarmedDamage.versatileDefault\": true };", to: "const update = {};" },
+  { name: "an old copy keeps its old sentence", file: A, from: "const next = description.replace(OLD_FISTS_LINE, NEW_FISTS_LINE).replace(OLD_BRAWLER_LINE, NEW_BRAWLER_LINE);", to: "const next = description.replace(OLD_BRAWLER_LINE, NEW_BRAWLER_LINE);" },
+  { name: "a copy set by hand is overwritten", file: A, from: "  if (row.versatileDefault !== undefined) return null;\n", to: "  if (row.versatileDefault === true) return null;\n" },
+  { name: "the pack's own copy is rewritten every start-up", file: A, from: "  if (row.versatileDefault !== undefined) return null;\n", to: "" },
+  { name: "any Versatile B fist is given the default", file: A, from: "  if (!norm(row.label).startsWith(\"powerful fists\")) return null;\n", to: "" },
+  { name: "any Powerful Fists letter is given the default", file: A, from: "  if (String(row.versatile ?? \"\").trim().toUpperCase() !== \"B\") return null;\n", to: "" },
+  { name: "characters are not brought into step at start-up", file: SCRIPT, from: "      for (const actor of game.actors ?? []) await reconcilePowerfulFists(actor);\n", to: "" },
+  { name: "unlinked tokens are not brought into step", file: SCRIPT, from: "      for (const scene of game.scenes ?? []) for (const token of scene.tokens ?? []) if (!token.actorLink && token.actor) await reconcilePowerfulFists(token.actor);\n", to: "" },
+  { name: "the reconcile writes on every item", file: A, from: "    if (!update) continue;\n    await item.update(update);", to: "    await item.update(update ?? {});" },
   { name: "Powerful Fists' bonus every 4 BAB", file: C, from: "perBAB: { every: 3, value: 1 }", to: "perBAB: { every: 4, value: 1 }" },
   { name: "Powerful Fists is adamantine at 8", file: C, from: "silver: 8, adamantine: 16 }", to: "silver: 8, adamantine: 8 }" },
   { name: "Disciple's Dodge in armour", file: C, from: "ability: \"wisdom\", when: { unarmoured: true, unencumbered: true }, label: \"Disciple's Dodge\"", to: "ability: \"wisdom\", when: { unencumbered: true }, label: \"Disciple's Dodge\"" },
@@ -136,8 +148,8 @@ const MUTATIONS = [
   { name: "granted spells are never stamped", file: SCRIPT, from: "Hooks.on(\"preCreateItem\", (document, data) => { try { onPreCreateSpell(document, data); }", to: "Hooks.on(\"createItem\", (document, data) => { try { onPreCreateSpell(document, data); }" },
   { name: "a Path chosen later stamps nothing", file: SCRIPT, from: "Hooks.on(\"createItem\", (item) => { onPathCreated(item)", to: "Hooks.on(\"updateItem\", (item) => { onPathCreated(item)" },
   { name: "the GM relay is never registered", file: SCRIPT, from: "  registerBlock3Socket();\n", to: "" },
-  { name: "the module accepts 3.667.4", file: SCRIPT, from: "const REQUIRED_SYSTEM = \"3.712.2\";", to: "const REQUIRED_SYSTEM = \"3.667.4\";" },
-  { name: "the manifest accepts 3.667.4", file: MANIFEST, from: "\"minimum\": \"3.712.2\"", to: "\"minimum\": \"3.667.4\"" },
+  { name: "the module accepts 3.667.4", file: SCRIPT, from: "const REQUIRED_SYSTEM = \"3.721.0\";", to: "const REQUIRED_SYSTEM = \"3.667.4\";" },
+  { name: "the manifest accepts 3.667.4", file: MANIFEST, from: "\"minimum\": \"3.721.0\"", to: "\"minimum\": \"3.667.4\"" },
   { name: "the Flurry calls a helper the system does not offer", file: A, from: "await h().runStrikeSeries(actor, strikes,", to: "await h().runStrikes(actor, strikes," }
 ];
 
