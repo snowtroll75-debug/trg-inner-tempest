@@ -485,8 +485,8 @@ ok("E the hooks: daily preparation, the setting at init, the actor, its race, Ag
   && /Hooks\.on\("renderTRGActorSheet", \(app, element\) => \{ try \{ onRenderActorSheetAging\(app, element\);/.test(script)
   && /reconcileAllAging\(\)\.catch/.test(script));
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "module.json"), "utf8"));
-equal("E the module is 1.1.2, built for 3.721.0, downloaded from its own release", [manifest.version, manifest.relationships.systems[0].compatibility.minimum, manifest.download],
-  ["1.1.2", "3.721.0", "https://github.com/snowtroll75-debug/trg-inner-tempest/releases/download/v1.1.2/trg-inner-tempest.zip"]);
+equal("E the module is 1.1.3, built for 3.721.0, downloaded from its own release", [manifest.version, manifest.relationships.systems[0].compatibility.minimum, manifest.download],
+  ["1.1.3", "3.721.0", "https://github.com/snowtroll75-debug/trg-inner-tempest/releases/download/v1.1.3/trg-inner-tempest.zip"]);
 ok("E the script refuses an older system", script.includes('const REQUIRED_SYSTEM = "3.721.0";'));
 {
   const [sa, sb] = String(systemJson.version).split(".").map(Number);

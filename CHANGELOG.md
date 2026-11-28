@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.3 — 28 Nov 2026 (the start-up correction reads the stored copy)
+
+Needs **TRG Prime 3.721.0**. See `docs/RELEASE_NOTES_1.1.3.md` and `docs/LIVE_TESTING_REPORT_1.1.2.md`.
+
+- **Fixed, found live on 1.1.2:** the start-up correction of an older Powerful Fists could pass over a copy and leave its card with the old sentence. The Strike itself was right either way.
+- **Corrected:** how to give one character the old order (the 1.1.2 notes were wrong for the Disciple's ability).
+- **Harness:** `verify-block3` 1053 checks, `mutate-block3` 123 mutations; every block re-pinned to 1.1.3 / 3.721.0.
+
 ## 1.1.2 — 28 Nov 2026 (Powerful Fists deal bludgeoning by default)
 
 Needs **TRG Prime 3.721.0**. See `docs/RELEASE_NOTES_1.1.2.md`. Asked for by Graham.

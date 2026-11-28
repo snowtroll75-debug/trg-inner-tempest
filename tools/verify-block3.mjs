@@ -278,6 +278,10 @@ equal("B …BAB 2: still no flat damage", up.unarmedProfile(FISTS, fistsRows, 2)
   equal("B …a copy taken before 1.1.2 is given the default and the pack's sentence", auto3.powerfulFistsUpdate(oldCopy), { "flags.trg-prime.unarmedDamage.versatileDefault": true, "system.description": pack.system.description });
   equal("B …a copy whose text was rewritten by hand is given the default and keeps its text", auto3.powerfulFistsUpdate({ ...oldCopy, system: { description: "<p>My own words.</p>" } }), { "flags.trg-prime.unarmedDamage.versatileDefault": true });
   equal("B …the pack's own copy, and one set either way by hand, are left alone", [auto3.powerfulFistsUpdate(pack), auto3.powerfulFistsUpdate({ ...oldCopy, flags: { "trg-prime": { unarmedDamage: { ...oldCopy.flags["trg-prime"].unarmedDamage, versatileDefault: false } } } })], [null, null]);
+  equal("B …the stored copy decides, not the prepared one: an old copy that already inherits the pack's default is still brought into step (found live on 1.1.2)",
+    auto3.powerfulFistsUpdate({ _source: oldCopy, system: oldCopy.system, flags: { "trg-prime": { unarmedDamage: { ...oldCopy.flags["trg-prime"].unarmedDamage, versatileDefault: true } } } }),
+    { "flags.trg-prime.unarmedDamage.versatileDefault": true, "system.description": pack.system.description });
+  equal("B …and a stored copy already in step is left alone whatever is prepared over it", auto3.powerfulFistsUpdate({ _source: pack, flags: {}, system: { description: "" } }), null);
   equal("B …nothing else is touched: another label, another letter, no declaration", [
     auto3.powerfulFistsUpdate({ flags: { "trg-prime": { unarmedDamage: { die: "1d6", versatile: "B", label: "Iron Hands" } } } }),
     auto3.powerfulFistsUpdate({ flags: { "trg-prime": { unarmedDamage: { die: "1d6", versatile: "P", label: "Powerful Fists" } } } }),
@@ -579,7 +583,7 @@ const sc = Number(String(systemJson.version).split(".")[2]);
 // THE PIN MOVES WITH EACH BLOCK (re-anchored at 0.5.0, Block 4 on 3.668.0; at 0.5.1 on 3.668.1; at 0.6.0, Block 5 on 3.669.0).
 ok("F the system at TRG_PRIME_ROOT is 3.669.0 or later", sa > 3 || (sa === 3 && sb >= 669), systemJson.version);
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "module.json"), "utf8"));
-equal("F the module is 1.1.2, built for 3.721.0", [manifest.version, manifest.relationships.systems[0].compatibility.minimum], ["1.1.2", "3.721.0"]);
+equal("F the module is 1.1.3, built for 3.721.0", [manifest.version, manifest.relationships.systems[0].compatibility.minimum], ["1.1.3", "3.721.0"]);
 ok("F the script refuses an older system", script.includes('const REQUIRED_SYSTEM = "3.721.0";'));
 for (const [name, ext] of [["it-classes", "classes"], ["it-spells", "spells"]]) {
   const entry = manifest.packs.find((p) => p.name === name);
@@ -603,7 +607,7 @@ ok("F every Block 3 id is unique", new Set(ALL.map((d) => d._id)).size === ALL.l
 
 // A check that silently stopped running (a loop over an empty list, a
 // section the book extract lost) shows here.
-const EXPECTED = 1051;
+const EXPECTED = 1053;
 equal("Z the suite ran every check it is meant to", checks + 1, EXPECTED);
 if (failures.length) { console.log(`verify-block3: ${checks} checks — ${failures.length} FAILED\n`); for (const f of failures) console.log(`  ✗ ${f}`); process.exitCode = 1; }
 else console.log(`verify-block3: ${checks} checks — all green.`);

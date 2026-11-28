@@ -450,7 +450,7 @@ ok("E Flurry of Blows reaches a declared weapon", /\.filter\(\(i\) => abilityStr
 }
 
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "module.json"), "utf8"));
-equal("E the module is 1.1.2, built for 3.721.0", [manifest.version, manifest.relationships.systems[0].compatibility.minimum], ["1.1.2", "3.721.0"]);
+equal("E the module is 1.1.3, built for 3.721.0", [manifest.version, manifest.relationships.systems[0].compatibility.minimum], ["1.1.3", "3.721.0"]);
 ok("E the script refuses an older system", script.includes('const REQUIRED_SYSTEM = "3.721.0";'));
 {
   const [sa, sb] = String(systemJson.version).split(".").map(Number);

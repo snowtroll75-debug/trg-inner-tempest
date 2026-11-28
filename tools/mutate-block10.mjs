@@ -134,7 +134,7 @@ const MUTATIONS = [
   { name: "the world's dragons are not brought into step", file: SCRIPT, from: "    reconcileAllDragons().catch", to: "    Promise.resolve().catch" },
   { name: "the module accepts 3.674.1", file: SCRIPT, from: "const REQUIRED_SYSTEM = \"3.721.0\";", to: "const REQUIRED_SYSTEM = \"3.674.1\";" },
   { name: "the manifest accepts 3.674.1", file: MANIFEST, from: "\"minimum\": \"3.721.0\"", to: "\"minimum\": \"3.674.1\"" },
-  { name: "the manifest says 1.0.3", file: MANIFEST, from: "\"version\": \"1.1.2\"", to: "\"version\": \"1.0.3\"" },
+  { name: "the manifest says 1.0.3", file: MANIFEST, from: "\"version\": \"1.1.3\"", to: "\"version\": \"1.0.3\"" },
   { name: "THE DEFECT: the packs have no root folder", file: MANIFEST, from: "  \"packFolders\": [", to: "  \"packFoldersX\": [" },
   { name: "a pack is left out of the folder", file: MANIFEST, from: "        \"it-dragons\",\n", to: "" },
   { name: "the dragons' pack extends the companions", file: MANIFEST, from: "      \"path\": \"packs/it-dragons\",\n      \"type\": \"Item\",\n      \"system\": \"trg-prime\"\n", to: "      \"path\": \"packs/it-dragons\",\n      \"type\": \"Item\",\n      \"system\": \"trg-prime\",\n      \"flags\": { \"trg-prime\": { \"extends\": \"companions\" } }\n" },

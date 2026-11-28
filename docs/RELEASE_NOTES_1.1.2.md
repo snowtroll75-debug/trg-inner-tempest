@@ -22,7 +22,8 @@
 - **Nothing to do by hand.** A second start writes nothing.
 - **Left alone:**
   - a description someone has rewritten (the default is still added);
-  - an item whose default a GM has set either way by hand. To give one character the old order, set `flags.trg-prime.unarmedDamage.versatileDefault` to `false` on their copy.
+  - an item whose default a GM has set either way by hand.
+- **Corrected in 1.1.3:** this note first said that setting `versatileDefault` to `false` gives one character the old order. That is true only of the Brawler. See `RELEASE_NOTES_1.1.3.md`.
 
 ## Harness
 

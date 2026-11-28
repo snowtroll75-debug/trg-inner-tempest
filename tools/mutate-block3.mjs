@@ -60,6 +60,7 @@ const MUTATIONS = [
   // 1.1.2 — bludgeoning by default (Graham, 28 November 2026)
   { name: "Powerful Fists forgets its default", file: C, from: "versatile: \"B\", versatileDefault: true, perBAB", to: "versatile: \"B\", perBAB" },
   { name: "Powerful Fists' card still offers bludgeoning in place of subdual", file: C, from: "deals bludgeoning damage by default; subdual is the Versatile choice, offered on each Strike (Graham, 28 November 2026)", to: "offers bludgeoning in place of subdual (Versatile B)" },
+  { name: "the prepared copy decides (the 1.1.2 live defect)", file: A, from: "const stored = item?._source ?? item;", to: "const stored = item;" },
   { name: "an old copy is not given the default", file: A, from: "const update = { \"flags.trg-prime.unarmedDamage.versatileDefault\": true };", to: "const update = {};" },
   { name: "an old copy keeps its old sentence", file: A, from: "const next = description.replace(OLD_FISTS_LINE, NEW_FISTS_LINE).replace(OLD_BRAWLER_LINE, NEW_BRAWLER_LINE);", to: "const next = description.replace(OLD_BRAWLER_LINE, NEW_BRAWLER_LINE);" },
   { name: "a copy set by hand is overwritten", file: A, from: "  if (row.versatileDefault !== undefined) return null;\n", to: "  if (row.versatileDefault === true) return null;\n" },

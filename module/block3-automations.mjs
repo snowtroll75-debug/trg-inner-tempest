@@ -273,9 +273,11 @@ export function shadowyStanceFlags() {
  *
  * What to write on such a copy, or null: an item whose `unarmedDamage`
  * gives the fists Versatile B under a Powerful Fists label and has never
- * said either way. A copy set to `false` by hand is left alone — that is a
- * GM's choice for one character. The description's own sentence about the
- * choice is brought into step where it is still the pack's old one.
+ * said either way. A copy set by hand is not rewritten. (For the Brawler,
+ * a feat, `false` keeps the old order. The Disciple's ability inherits the
+ * pack's declaration whatever its copy says, unless the copy also sets
+ * `codexInherit: false`.) The description's own sentence about the choice
+ * is brought into step where it is still the pack's old one.
  *
  * @param {object} item an owned item (or its plain data)
  * @returns {null|object} the update
@@ -285,13 +287,19 @@ export const NEW_FISTS_LINE = "deals bludgeoning damage by default; subdual is t
 export const OLD_BRAWLER_LINE = "your unarmed attacks deal 1d6 with Versatile B;";
 export const NEW_BRAWLER_LINE = "your unarmed attacks deal 1d6 bludgeoning by default, with subdual as the Versatile choice on each Strike;";
 export function powerfulFistsUpdate(item) {
-  const row = item?.flags?.["trg-prime"]?.unarmedDamage;
+  // THE STORED COPY, NOT THE PREPARED ONE (1.1.3, found live on 1.1.2): an
+  // owned ability inherits its pack entry's declarations when it is prepared
+  // (the core's Codex inheritance), so a prepared Powerful Fists already
+  // reads `versatileDefault: true` whatever its own copy holds, and a copy
+  // read that way was passed over with its old sentence left on the card.
+  const stored = item?._source ?? item;
+  const row = stored?.flags?.["trg-prime"]?.unarmedDamage;
   if (!row || typeof row !== "object" || Array.isArray(row)) return null;
   if (String(row.versatile ?? "").trim().toUpperCase() !== "B") return null;
   if (!norm(row.label).startsWith("powerful fists")) return null;
   if (row.versatileDefault !== undefined) return null;
   const update = { "flags.trg-prime.unarmedDamage.versatileDefault": true };
-  const description = String(item?.system?.description ?? "");
+  const description = String(stored?.system?.description ?? "");
   const next = description.replace(OLD_FISTS_LINE, NEW_FISTS_LINE).replace(OLD_BRAWLER_LINE, NEW_BRAWLER_LINE);
   if (next !== description) update["system.description"] = next;
   return update;

@@ -108,7 +108,7 @@ const MUTATIONS = [
   { name: "the Tumble is never heard", file: SCRIPT, from: "Hooks.on(\"trgPrimeActionResolved\", (ctx) => { onActionResolvedB11(ctx)", to: "Hooks.on(\"trgPrimeActionAttempt\", (ctx) => { onActionResolvedB11(ctx)" },
   { name: "the module accepts 3.674.2", file: SCRIPT, from: "const REQUIRED_SYSTEM = \"3.721.0\";", to: "const REQUIRED_SYSTEM = \"3.674.2\";" },
   { name: "the manifest accepts 3.674.2", file: MANIFEST, from: "\"minimum\": \"3.721.0\"", to: "\"minimum\": \"3.674.2\"" },
-  { name: "the manifest says 1.0.5", file: MANIFEST, from: "\"version\": \"1.1.2\"", to: "\"version\": \"1.0.5\"" },
+  { name: "the manifest says 1.0.5", file: MANIFEST, from: "\"version\": \"1.1.3\"", to: "\"version\": \"1.0.5\"" },
   { name: "the art map forgets Vaulting Momentum", file: ART, from: "\"CPjiXV0YcTudPaGt\": \"modules/trg-inner-tempest/assets/feats/general.png\"", to: "\"CPjiXV0YcTudPaGt\": \"modules/trg-inner-tempest/assets/feats/class.png\"" }
 ];
 
