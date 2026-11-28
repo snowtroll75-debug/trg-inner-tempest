@@ -51,9 +51,10 @@ Copies were made as 1.1.1 had them, after the pack index was built, so each alre
 1. **Metal bracers and the damage button.** With metal bracers on, the Strike is a gauntlet attack and asks nothing. The Unarmed Strike's own damage button does not read the bracers: it still asks, with Bludgeoning ticked and Subdual offered. Before 3.721.0 the same button dealt Subdual in bracers, so the default is now the right one, but Subdual should not be on offer there. This is an older gap in the button, not made by this change. Not fixed; for Graham to rule.
 2. **No Use button for an alchemical elixir.** The sheet's consumable row for Fist of Rock has no Use button (the row gives one to non-alchemical consumables only). I drank it by calling the system's own use workflow. I did not look for another route on the sheet, so this may be intended.
 
-## Not explained
+## Explained afterwards
 
-- Twice, a few seconds after a reload, the unlinked test token's own item list read as empty; on a later reload the same copies were all there, and all corrected. It happened once when the start-up correction had nothing to write, so I do not think the correction caused it. I did not investigate further.
+- Twice, after a reload, the unlinked test token's own item list read as empty; on a later reload the same copies were all there, and all corrected.
+- **Cause:** not this change. Two or more items created in one call on an unlinked token with no changes of its own are not sent back by the server until the next change to that token. My test made the two old copies in one call. Reproduced with plain gear items; nothing is lost. See `unlinked-token-batch-create-finding.md` in the project.
 
 ## Not tested
 
