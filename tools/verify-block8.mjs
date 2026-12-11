@@ -142,6 +142,10 @@ equal("B the saves that wait are not rolled when cast (Acidic Touch, Disrupt Sou
     [["skillDC:acrobatics", "fortitudeDC"], "fortitudeDC", "fortitudeDC", "reflexDC"].map((against, i) => defenceDC.defenceDCBonus(rooted, against, ["tripAttack", "shoveAttack", "reposition", "disarm"][i]).total),
     [2, 2, 2, 0]);
   equal("B …its scope finishes the card's sentence (\"anyone rolls against to …\", live test)", rows("Root", "defenceDC")[0].scope, "move or trip it");
+  // ONE ROW, ON FORTITUDE (1.1.4). Since the core stopped two circumstance
+  // bonuses stacking, a second (Acrobatics) row no longer shows in the Trip's
+  // total above, so the live-test defect is checked in the data itself.
+  equal("B …and Root carries that one DC row only: no Acrobatics row (live test)", rows("Root", "defenceDC").map((r) => r.dc), ["fortitudeDC"]);
   const w = warp.aggregateWarpSelection(byName.Root.system.warps, { "warp-0": 3 });
   equal("B …+1 a PP to +4, and no further, on the DCs and the balance tick (3.672.0 C12, C13)",
     [w.mods.bonusValue, w.mods.bonusMax, effects.defenceDCWarpExtra(2, w.mods.bonusValue, w.mods.bonusMax),
@@ -342,7 +346,7 @@ ok("E the it-spells pack carries the thirteen", B8.BLOCK8_SPELLS.every((d) => PA
     ids.map((id) => [id, "Implemented", { "SP-03": "C", "SP-05": "B", "SP-07": "B", "SP-13": "D", "SP-15": "B", "SP-21": "D", "SP-23": "B" }[id] ?? "A"]));
 }
 
-const EXPECTED = 123;
+const EXPECTED = 124;
 equal("Z the suite ran every check it is meant to", checks + 1, EXPECTED);
 if (failures.length) { console.log(`verify-block8: ${checks} checks — ${failures.length} FAILED\n`); for (const x of failures) console.log(`  ✗ ${x}`); process.exitCode = 1; }
 else console.log(`verify-block8: ${checks} checks — all green.`);

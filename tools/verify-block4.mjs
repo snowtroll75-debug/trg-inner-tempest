@@ -354,7 +354,15 @@ for (const helper of [...new Set([...src.matchAll(/h\(\)\.([a-zA-Z]+)/g)].map((m
 ok("E the core's stance entry takes waiveWait (Form Reversal)", /async function enterFeatStance\(actor, item, \{[^}]*waiveWait = false \}\)/.test(featsSrc) && /if \(!waiveWait && round !== null && lastStance !== null && round <= lastStance\) \{/.test(featsSrc));
 ok("E …and Form Reversal waives it, at no AP, without Combat Form", /enterForm\(actor, String\(pick\)\.split\("\|"\), \{ apCost: 0, waiveWait: true, spendCombatForm: false \}\)/.test(src));
 const aw = fs.readFileSync(path.join(SYSTEM_ROOT, "module", "combat", "attack-workflow.mjs"), "utf8");
-ok("E the system announces a resolved Strike with what the automations read", /Hooks\.callAll\("trgPrimeStrikeResolved", \{/.test(aw) && ["attacker", "target", "weapon", "hits", "critical", "melee", "thrown", "isReaction", "optionLabel", "held", "damageTaken"].every((k) => new RegExp(`trgPrimeStrikeResolved[\\s\\S]{0,600}\\b${k}\\b`).test(aw)));
+// THE WHOLE PAYLOAD, NOT A WINDOW (1.1.4): the core's argument object grew
+// (thrown-as-melee, opportunity, withheld damage), and a 600-character window
+// after the hook's name no longer reached `held` and `damageTaken`, though
+// both are still there. Read from the call to its closing "});".
+function strikeResolvedPayload(src) {
+  const i = src.indexOf('Hooks.callAll("trgPrimeStrikeResolved", {');
+  return i < 0 ? "" : src.slice(i, src.indexOf("});", i) + 3);
+}
+ok("E the system announces a resolved Strike with what the automations read", /Hooks\.callAll\("trgPrimeStrikeResolved", \{/.test(aw) && ["attacker", "target", "weapon", "hits", "critical", "melee", "thrown", "isReaction", "optionLabel", "held", "damageTaken"].every((k) => new RegExp(`\\b${k}\\s*[:,}]`).test(strikeResolvedPayload(aw))));
 ok("E …and Unseen Assault's damage (trgPrimeAmbushDealt)", /Hooks\.callAll\("trgPrimeAmbushDealt", \{ actor, target: targetActor, weapon,/.test(aw));
 ok("E rollWeaponAttack takes the options the automations pass", ["holdDamage = false", "treatAsFlanked = false", "treatAsFlatFooted = false", "ignoreTargetStance = false", "optionLabel = \"\"", "mapFrozen = false", "mapOverride = null", "extraFlatDamage = 0", "apPaid = false", "skipTargetPrompt = false"].every((p) => aw.includes(p)));
 ok("E Flow Strike asks quietly (traitCheck) and records the Flourish only when taken", /const quiet = await h\(\)\.traitCheck\(attacker, action\);\s*if \(quiet\?\.blocked\) return;/.test(src) && /if \(!yes\) return;\s*await h\(\)\.recordTraitUsage\(attacker, action\);/.test(src));
