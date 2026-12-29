@@ -1,7 +1,7 @@
 {
   "_id": "7v1tyLeIqc3xqIiy",
   "name": "Kamiri",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/trg-inner-tempest/assets/heritages/kamiri.png",
   "type": "heritage",
   "system": {
     "source": "Inner Tempest",

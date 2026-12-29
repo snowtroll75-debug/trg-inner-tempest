@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.9 — 29 December 2026: heritage portraits
+
+- **The 20 heritages have their own portraits** (Graham, 29 December 2026): Byakko, Fuku, Fuukaze, Hikari, Hotaru, Joro, Kabuto, Kamiri, Kasai, Kitsune, Kura, Mujina, Orochi, Ren, Shinryu, Suiryoku, Suzume, Tsuchi, Zenki and Zennyo. They were the grey figure.
+- A character who already has one takes the portrait when the GM opens the world on TRG Prime 3.721.129, or through Refresh Items on any version. Nothing else in any entry changed.
+
 ## 1.1.8 — 29 December 2026: archetype portraits
 
 - **The 21 archetypes have their own portraits** (Graham, 29 December 2026), on the feat that begins each: Brawler, Dragon Tamer, Formbinder, Harmony Warden, Iaijutsu Master, Inner Adept, Jade Physician, Lotus Enchanter, Night Lotus, Oathbound, Onmyoji Necromancer, Ronin, Shadowdancer, Shugenja, Soul Weapon Master, Steel Disciple, Tanuki Trickster, Twin Path, Veilborn, Way of the Geisha and Zen Archer.

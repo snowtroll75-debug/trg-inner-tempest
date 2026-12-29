@@ -1,7 +1,7 @@
 {
   "_id": "5LoSTEwPfLEpLJPc",
   "name": "Tsuchi",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/trg-inner-tempest/assets/heritages/tsuchi.png",
   "type": "heritage",
   "system": {
     "source": "Inner Tempest",

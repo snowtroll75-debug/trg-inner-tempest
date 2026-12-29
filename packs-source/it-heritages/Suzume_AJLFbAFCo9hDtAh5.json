@@ -1,7 +1,7 @@
 {
   "_id": "AJLFbAFCo9hDtAh5",
   "name": "Suzume",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/trg-inner-tempest/assets/heritages/suzume.png",
   "type": "heritage",
   "system": {
     "source": "Inner Tempest",

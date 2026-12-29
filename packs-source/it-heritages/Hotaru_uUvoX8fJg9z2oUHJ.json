@@ -1,7 +1,7 @@
 {
   "_id": "uUvoX8fJg9z2oUHJ",
   "name": "Hotaru",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/trg-inner-tempest/assets/heritages/hotaru.png",
   "type": "heritage",
   "system": {
     "source": "Inner Tempest",

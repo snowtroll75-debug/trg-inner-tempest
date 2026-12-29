@@ -1,7 +1,7 @@
 {
   "_id": "bInbfSXR5GNUHfXe",
   "name": "Fuukaze",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/trg-inner-tempest/assets/heritages/fuukaze.png",
   "type": "heritage",
   "system": {
     "source": "Inner Tempest",

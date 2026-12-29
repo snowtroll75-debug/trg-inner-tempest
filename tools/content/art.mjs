@@ -5,6 +5,8 @@
  *
  *   a feat      its category's medallion; an archetype's, that archetype's
  *               portrait (Graham's, 29 December 2026);
+ *   a heritage  its portrait (Graham's, the same day), and so with a feat that
+ *               has the Heritage trait;
  *   a spell     its school's picture (the first it prints), else the spell book;
  *   an ability  a class's: its class's picture; a race's, an archetype's or
  *               a feat's: that medallion;
@@ -40,6 +42,7 @@ const NO_PORTRAIT = Object.freeze([]);
 export function artFor(doc) {
   const category = String(doc?.system?.category ?? "").trim().toLowerCase();
   if (doc?.type === "feat" && category === "archetype") return `${BASE}/archetypes/${doc.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+  if (doc?.type === "heritage" || (doc?.type === "feat" && words(doc.system?.traits).includes("heritage"))) return `${BASE}/heritages/${doc.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
   if (doc?.type === "feat") return medallion(category);
   if (doc?.type === "spell") {
     const school = words(doc.system?.traits).find((t) => SCHOOLS.includes(t));

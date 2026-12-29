@@ -1,7 +1,7 @@
 {
   "_id": "UoUpvLNH7cGOhcbb",
   "name": "Shinryu",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/trg-inner-tempest/assets/heritages/shinryu.png",
   "type": "heritage",
   "system": {
     "source": "Inner Tempest",

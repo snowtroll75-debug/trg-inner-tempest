@@ -1,7 +1,7 @@
 {
   "_id": "69KrIJo3UcHOBfXY",
   "name": "Fuku",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/trg-inner-tempest/assets/heritages/fuku.png",
   "type": "heritage",
   "system": {
     "source": "Inner Tempest",
