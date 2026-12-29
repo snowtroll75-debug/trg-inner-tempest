@@ -1,7 +1,7 @@
 {
   "_id": "Dz5X1wkwm3gO57sP",
   "name": "Lotus Enchanter",
-  "img": "modules/trg-inner-tempest/assets/feats/archetype.png",
+  "img": "modules/trg-inner-tempest/assets/archetypes/lotus-enchanter.png",
   "type": "feat",
   "system": {
     "source": "Inner Tempest",

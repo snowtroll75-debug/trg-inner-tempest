@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.8 — 29 December 2026: archetype portraits
+
+- **The 21 archetypes have their own portraits** (Graham, 29 December 2026), on the feat that begins each: Brawler, Dragon Tamer, Formbinder, Harmony Warden, Iaijutsu Master, Inner Adept, Jade Physician, Lotus Enchanter, Night Lotus, Oathbound, Onmyoji Necromancer, Ronin, Shadowdancer, Shugenja, Soul Weapon Master, Steel Disciple, Tanuki Trickster, Twin Path, Veilborn, Way of the Geisha and Zen Archer.
+- Every other feat keeps this book's hue, as before.
+- A character who already has one takes the portrait when the GM opens the world on TRG Prime 3.721.128, or through Refresh Items on any version. Nothing else in any entry changed.
+
 ## 1.1.7 — 29 December 2026: background portraits
 
 - **11 backgrounds have their own portraits** (Graham, 29 December 2026): Ancestral Guardian, Astral Scholar, Chi Scholar, Elemental Guardian, Elemental Harmonist, Enigmatic Artisan, Grey Seeker, Nomad, Radiant Wanderer, Spirit Warrior and Spiritwalker. They were a plain book.

@@ -1,7 +1,7 @@
 {
   "_id": "FRx932v1Fmy8g4Ht",
   "name": "Brawler",
-  "img": "modules/trg-inner-tempest/assets/feats/archetype.png",
+  "img": "modules/trg-inner-tempest/assets/archetypes/brawler.png",
   "type": "feat",
   "system": {
     "source": "Inner Tempest",

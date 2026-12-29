@@ -1,7 +1,7 @@
 {
   "_id": "IUBk1uFZl3hEbShU",
   "name": "Dragon Tamer",
-  "img": "modules/trg-inner-tempest/assets/feats/archetype.png",
+  "img": "modules/trg-inner-tempest/assets/archetypes/dragon-tamer.png",
   "type": "feat",
   "system": {
     "source": "Inner Tempest",

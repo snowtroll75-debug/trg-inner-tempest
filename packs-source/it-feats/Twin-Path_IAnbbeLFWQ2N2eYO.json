@@ -1,7 +1,7 @@
 {
   "_id": "IAnbbeLFWQ2N2eYO",
   "name": "Twin Path",
-  "img": "modules/trg-inner-tempest/assets/feats/archetype.png",
+  "img": "modules/trg-inner-tempest/assets/archetypes/twin-path.png",
   "type": "feat",
   "system": {
     "source": "Inner Tempest",

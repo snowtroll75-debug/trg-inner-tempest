@@ -1,7 +1,7 @@
 {
   "_id": "bvA2TLUMjy7my65r",
   "name": "Veilborn",
-  "img": "modules/trg-inner-tempest/assets/feats/archetype.png",
+  "img": "modules/trg-inner-tempest/assets/archetypes/veilborn.png",
   "type": "feat",
   "system": {
     "source": "Inner Tempest",

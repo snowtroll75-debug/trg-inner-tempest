@@ -1,7 +1,7 @@
 {
   "_id": "7JiYZLcUhR9wXHSF",
   "name": "Zen Archer",
-  "img": "modules/trg-inner-tempest/assets/feats/archetype.png",
+  "img": "modules/trg-inner-tempest/assets/archetypes/zen-archer.png",
   "type": "feat",
   "system": {
     "source": "Inner Tempest",

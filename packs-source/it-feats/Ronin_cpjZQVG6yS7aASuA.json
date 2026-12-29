@@ -1,7 +1,7 @@
 {
   "_id": "cpjZQVG6yS7aASuA",
   "name": "Ronin",
-  "img": "modules/trg-inner-tempest/assets/feats/archetype.png",
+  "img": "modules/trg-inner-tempest/assets/archetypes/ronin.png",
   "type": "feat",
   "system": {
     "source": "Inner Tempest",

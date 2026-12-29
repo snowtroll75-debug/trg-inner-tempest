@@ -1,7 +1,7 @@
 {
   "_id": "amX7vWDTLCpC4YED",
   "name": "Onmyoji Necromancer",
-  "img": "modules/trg-inner-tempest/assets/feats/archetype.png",
+  "img": "modules/trg-inner-tempest/assets/archetypes/onmyoji-necromancer.png",
   "type": "feat",
   "system": {
     "source": "Inner Tempest",

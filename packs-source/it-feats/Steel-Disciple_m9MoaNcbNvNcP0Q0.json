@@ -1,7 +1,7 @@
 {
   "_id": "m9MoaNcbNvNcP0Q0",
   "name": "Steel Disciple",
-  "img": "modules/trg-inner-tempest/assets/feats/archetype.png",
+  "img": "modules/trg-inner-tempest/assets/archetypes/steel-disciple.png",
   "type": "feat",
   "system": {
     "source": "Inner Tempest",

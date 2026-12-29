@@ -3,7 +3,8 @@
  * show TRG Prime's own artwork in this book's hue, as Pillars of Faith's do.
  * The pictures are assets/, made by tools/recolour-core-art.py.
  *
- *   a feat      its category's medallion;
+ *   a feat      its category's medallion; an archetype's, that archetype's
+ *               portrait (Graham's, 29 December 2026);
  *   a spell     its school's picture (the first it prints), else the spell book;
  *   an ability  a class's: its class's picture; a race's, an archetype's or
  *               a feat's: that medallion;
@@ -38,6 +39,7 @@ const NO_PORTRAIT = Object.freeze([]);
 /** The document's icon, or null for a kind this rule does not dress. */
 export function artFor(doc) {
   const category = String(doc?.system?.category ?? "").trim().toLowerCase();
+  if (doc?.type === "feat" && category === "archetype") return `${BASE}/archetypes/${doc.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
   if (doc?.type === "feat") return medallion(category);
   if (doc?.type === "spell") {
     const school = words(doc.system?.traits).find((t) => SCHOOLS.includes(t));

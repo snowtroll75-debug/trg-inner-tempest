@@ -1,7 +1,7 @@
 {
   "_id": "t2o4XAD5hpcMUZQK",
   "name": "Inner Adept",
-  "img": "modules/trg-inner-tempest/assets/feats/archetype.png",
+  "img": "modules/trg-inner-tempest/assets/archetypes/inner-adept.png",
   "type": "feat",
   "system": {
     "source": "Inner Tempest",
