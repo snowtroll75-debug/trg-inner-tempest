@@ -24,6 +24,8 @@ ok("A3 each picture is shipped", dressed.every((d) => fs.existsSync(path.join(RO
 ok("A4 …the one the rule gives", dressed.every((d) => d.img === artFor(d)), dressed.filter((d) => d.img !== artFor(d)).map((d) => d.name).slice(0, 5).join("; "));
 ok("A5 a feat's is its category's", dressed.filter((d) => d.type === "feat").every((d) => d.img === `${base}feats/${d.system.category.toLowerCase()}.png`));
 ok("A6 every class with abilities has a picture", dressed.filter((d) => d.type === "ability" && d.system.sourceClass).every((d) => CLASS_ART[d.system.sourceClass]));
+const races = docs.filter((d) => d.type === "race" && d.system?.category === "Race");
+ok("A8 every race has its own portrait, and it is shipped", races.length === 4 && races.every((d) => d.img === `${base}races/${d.name.toLowerCase()}.png` && fs.existsSync(path.join(ROOT, d.img.replace(`modules/${ID}/`, "")))), races.map((d) => `${d.name}: ${d.img}`).join("; "));
 ok("A7 anything else is left alone", artFor({ type: "weapon", system: {} }) === null);
 
 if (failures.length) { console.log(`verify-icons: ${checks} checks — ${failures.length} FAILED`); for (const f of failures) console.log(`  ✗ ${f}`); process.exit(1); }

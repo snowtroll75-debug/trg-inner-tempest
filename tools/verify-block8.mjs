@@ -142,7 +142,7 @@ equal("B the saves that wait are not rolled when cast (Acidic Touch, Disrupt Sou
     [["skillDC:acrobatics", "fortitudeDC"], "fortitudeDC", "fortitudeDC", "reflexDC"].map((against, i) => defenceDC.defenceDCBonus(rooted, against, ["tripAttack", "shoveAttack", "reposition", "disarm"][i]).total),
     [2, 2, 2, 0]);
   equal("B …its scope finishes the card's sentence (\"anyone rolls against to …\", live test)", rows("Root", "defenceDC")[0].scope, "move or trip it");
-  // ONE ROW, ON FORTITUDE (1.1.4). Since the core stopped two circumstance
+  // ONE ROW, ON FORTITUDE (1.1.5). Since the core stopped two circumstance
   // bonuses stacking, a second (Acrobatics) row no longer shows in the Trip's
   // total above, so the live-test defect is checked in the data itself.
   equal("B …and Root carries that one DC row only: no Acrobatics row (live test)", rows("Root", "defenceDC").map((r) => r.dc), ["fortitudeDC"]);
@@ -325,8 +325,8 @@ ok("E Arrows Flight on a creature this client does not own is split on the actin
   /if \(target\.isOwner\) await enchantProjectiles\(target, payload\);\n\s*else game\.socket\?\.emit\(SOCKET, \{ b8own: "arrowsFlight", actorUuid: target\.uuid, payload \}\);/.test(auto8src)
   && /if \(data\?\.b8own !== "arrowsFlight" \|\| !isActingGM\(\)\) return;/.test(auto8src) && /  registerBlock8Socket\(\);\n/.test(script));
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "module.json"), "utf8"));
-equal("E the module is 1.1.4, built for 3.721.0, downloaded from its own release", [manifest.version, manifest.relationships.systems[0].compatibility.minimum, manifest.download],
-  ["1.1.4", "3.721.0", "https://github.com/snowtroll75-debug/trg-inner-tempest/releases/download/v1.1.4/trg-inner-tempest.zip"]);
+equal("E the module is 1.1.5, built for 3.721.0, downloaded from its own release", [manifest.version, manifest.relationships.systems[0].compatibility.minimum, manifest.download],
+  ["1.1.5", "3.721.0", "https://github.com/snowtroll75-debug/trg-inner-tempest/releases/download/v1.1.5/trg-inner-tempest.zip"]);
 ok("E the script refuses an older system", script.includes('const REQUIRED_SYSTEM = "3.721.0";'));
 {
   const [sa, sb] = String(systemJson.version).split(".").map(Number);

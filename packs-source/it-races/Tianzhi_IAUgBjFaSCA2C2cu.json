@@ -1,7 +1,7 @@
 {
   "_id": "IAUgBjFaSCA2C2cu",
   "name": "Tianzhi",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/trg-inner-tempest/assets/races/tianzhi.png",
   "type": "race",
   "system": {
     "source": "Inner Tempest",

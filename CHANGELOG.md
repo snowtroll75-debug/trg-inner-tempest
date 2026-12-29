@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.5 — 29 December 2026: race portraits
+
+- **Miraku, Ryukari, Scree and Tianzhi have their own portraits** (Graham, 29 December 2026), in the compendium and wherever the race is picked. They were the grey figure.
+- A character already of one of these races takes the portrait when the GM opens the world on TRG Prime 3.721.125, or through Refresh Items on any version. A picture you chose yourself is left alone when the world opens. Nothing else in any entry changed.
+
 ## 1.1.4 — 29 December 2026: icons in jade
 
 Needs TRG Prime 3.721.0. TRG Prime 3.721.112 also gives them to the items characters already have.

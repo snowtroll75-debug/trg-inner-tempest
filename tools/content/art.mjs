@@ -6,7 +6,8 @@
  *   a feat      its category's medallion;
  *   a spell     its school's picture (the first it prints), else the spell book;
  *   an ability  a class's: its class's picture; a race's, an archetype's or
- *               a feat's: that medallion.
+ *               a feat's: that medallion;
+ *   a race      its own portrait, Graham's (29 December 2026).
  *
  * A class of this book borrows the core class picture nearest to it. Pure.
  */
@@ -40,5 +41,6 @@ export function artFor(doc) {
     const picture = CLASS_ART[doc.system?.sourceClass] ?? CLASS_ART[doc.system?.category];
     return picture ? `${BASE}/classes/${picture}.png` : medallion(category);
   }
+  if (doc?.type === "race" && category === "race") return `${BASE}/races/${String(doc.name).toLowerCase()}.png`;
   return null;
 }

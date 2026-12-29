@@ -1,7 +1,7 @@
 {
   "_id": "aozfOpKkF1DiquDA",
   "name": "Scree",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "modules/trg-inner-tempest/assets/races/scree.png",
   "type": "race",
   "system": {
     "source": "Inner Tempest",
