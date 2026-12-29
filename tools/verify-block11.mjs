@@ -140,7 +140,7 @@ equal("A …and GENERAL is a category", B11.splitTraitLine("GENERAL GYMNAST"), {
   const flowing = spellPack.docs.filter((d) => d.name === "Flowing Step");
   equal("A the Grimoire's Flowing Step is still one spell, its id kept", flowing.map((d) => [d._id, d.type]), [["M09qMS86GXEzJZUM", "spell"]]);
   equal("A …byte for byte as Inner Tempest 1.0.5 shipped it", sha("packs-source/it-spells/Flowing-Step_M09qMS86GXEzJZUM.json"), "af29955434e5b87b204eb5c84d331ab984a89253aa22eb533339ea80d870f771");
-  equal("A the Oathblade's Challenge is unchanged but for its icon (1.1.5), and keeps its name", [sha("packs-source/it-abilities/Challenge_M8S2kb3cOyAukqXv.json"), PACKS.find((p) => p.name === "it-abilities").docs.some((d) => d.name === "Challenge"), PACKS.find((p) => p.name === "it-abilities").docs.some((d) => /knight's challenge/i.test(d.name))], ["2ef9633c4ac317780700a1e3facd319f6d2a2d177554f5121924e77d3b57793d", true, false]);
+  equal("A the Oathblade's Challenge is unchanged but for its icon (1.1.6), and keeps its name", [sha("packs-source/it-abilities/Challenge_M8S2kb3cOyAukqXv.json"), PACKS.find((p) => p.name === "it-abilities").docs.some((d) => d.name === "Challenge"), PACKS.find((p) => p.name === "it-abilities").docs.some((d) => /knight's challenge/i.test(d.name))], ["2ef9633c4ac317780700a1e3facd319f6d2a2d177554f5121924e77d3b57793d", true, false]);
   const all = PACKS.flatMap((p) => p.docs.map((d) => d._id));
   equal("A every id across the packs is unique", all.length, new Set(all).size);
   equal("A the feats pack: 149 before, 158 now", featPack.docs.length, 158);
@@ -683,7 +683,7 @@ const src = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 ok("F registration calls registerBlock11", /registerBlock11\(api, moduleId\)/.test(src("module/registration.mjs")));
 ok("F the hooks are wired: actions, Strikes and the card's buttons", ["Hooks.on(\"trgPrimeActionResolved\", (ctx) => { onActionResolvedB11", "Hooks.on(\"trgPrimeStrikeResolved\", (ctx) => { onStrikeResolvedB11", "bindBlock11Buttons(message, html)"].every((s) => src("scripts/inner-tempest.mjs").includes(s)));
 ok("F the module imports nothing from the system statically (the core's files are read at call time, with fallbacks)", !/^import .*systems\//m.test(src("module/block11-automations.mjs")));
-equal("F the module is 1.1.5, built for TRG Prime 3.721.0, downloaded from its own release", [manifest.version, manifest.relationships.systems[0].compatibility.minimum, manifest.download], ["1.1.5", "3.721.0", "https://github.com/snowtroll75-debug/trg-inner-tempest/releases/download/v1.1.5/trg-inner-tempest.zip"]);
+equal("F the module is 1.1.6, built for TRG Prime 3.721.0, downloaded from its own release", [manifest.version, manifest.relationships.systems[0].compatibility.minimum, manifest.download], ["1.1.6", "3.721.0", "https://github.com/snowtroll75-debug/trg-inner-tempest/releases/download/v1.1.6/trg-inner-tempest.zip"]);
 ok("F the system at TRG_PRIME_ROOT is at least 3.712.2", (() => { const [a, b, c] = systemJson.version.split(".").map(Number); return a > 3 || (a === 3 && (b > 712 || (b === 712 && c >= 2))); })(), systemJson.version);
 equal("F the entry script asks for the same system", /REQUIRED_SYSTEM = "3\.721\.0"/.test(src("scripts/inner-tempest.mjs")), true);
 equal("F the pack ids are kept (fifteen packs, the folder)", [manifest.packs.length, manifest.packs.map((p) => p.name).includes("it-feats"), manifest.packFolders[0].packs.length], [15, true, 15]);

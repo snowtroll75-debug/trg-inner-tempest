@@ -1,7 +1,7 @@
 {
   "_id": "Pb1wMlT8Ej8Wx1b1",
   "name": "Ghostwalker",
-  "img": "icons/svg/book.svg",
+  "img": "modules/trg-inner-tempest/assets/class-portraits/ghostwalker.png",
   "type": "class",
   "system": {
     "source": "Inner Tempest",

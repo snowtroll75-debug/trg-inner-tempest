@@ -1,7 +1,7 @@
 {
   "_id": "0wPlsN3DLf1aHLYx",
   "name": "Mystic",
-  "img": "icons/svg/book.svg",
+  "img": "modules/trg-inner-tempest/assets/class-portraits/mystic.png",
   "type": "class",
   "system": {
     "source": "Inner Tempest",
