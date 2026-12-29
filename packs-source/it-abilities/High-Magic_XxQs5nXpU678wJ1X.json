@@ -1,7 +1,7 @@
 {
   "_id": "XxQs5nXpU678wJ1X",
   "name": "High Magic",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/feats/racial.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

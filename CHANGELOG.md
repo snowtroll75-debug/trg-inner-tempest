@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.4 — 29 December 2026: icons in jade
+
+Needs TRG Prime 3.721.0. TRG Prime 3.721.112 also gives them to the items characters already have.
+
+- **Feats, spells and abilities show the core's own artwork in jade**, this book's hue, as Pillars of Faith's do in gold (Graham, 29 December 2026). Its feats and spells had it already; its 101 abilities now do too.
+- A class of this book borrows the core class picture nearest to it (`tools/content/art.mjs`). Nothing else in any entry changed.
+
 ## 1.1.3 — 28 Nov 2026 (the start-up correction reads the stored copy)
 
 Needs **TRG Prime 3.721.0**. See `docs/RELEASE_NOTES_1.1.3.md` and `docs/LIVE_TESTING_REPORT_1.1.2.md`.

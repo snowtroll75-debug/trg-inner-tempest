@@ -1,7 +1,7 @@
 {
   "_id": "7L4Wkt3eJ6hO3XAd",
   "name": "Guarded Centre",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/fighter.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

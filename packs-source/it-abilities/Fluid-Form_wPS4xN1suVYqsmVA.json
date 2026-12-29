@@ -1,7 +1,7 @@
 {
   "_id": "wPS4xN1suVYqsmVA",
   "name": "Fluid Form",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/feats/racial.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

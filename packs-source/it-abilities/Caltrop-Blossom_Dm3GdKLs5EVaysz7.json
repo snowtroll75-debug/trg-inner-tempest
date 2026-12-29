@@ -1,7 +1,7 @@
 {
   "_id": "Dm3GdKLs5EVaysz7",
   "name": "Caltrop Blossom",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/rogue.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

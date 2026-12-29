@@ -1,7 +1,7 @@
 {
   "_id": "lOqmQu8EnV04MPLp",
   "name": "Burst Step",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/fighter.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

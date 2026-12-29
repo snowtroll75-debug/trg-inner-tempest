@@ -1,7 +1,7 @@
 {
   "_id": "u7ZBG1yGoQCMIZKY",
   "name": "Light Dragon Breath",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/feats/racial.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

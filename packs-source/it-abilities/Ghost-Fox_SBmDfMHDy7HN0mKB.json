@@ -1,7 +1,7 @@
 {
   "_id": "SBmDfMHDy7HN0mKB",
   "name": "Ghost Fox",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/fighter.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

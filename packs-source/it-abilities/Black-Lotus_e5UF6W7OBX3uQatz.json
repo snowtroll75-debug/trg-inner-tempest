@@ -1,7 +1,7 @@
 {
   "_id": "e5UF6W7OBX3uQatz",
   "name": "Black Lotus",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/fighter.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

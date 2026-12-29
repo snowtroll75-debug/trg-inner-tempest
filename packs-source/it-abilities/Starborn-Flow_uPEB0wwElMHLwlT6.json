@@ -1,7 +1,7 @@
 {
   "_id": "uPEB0wwElMHLwlT6",
   "name": "Starborn Flow",
-  "img": "icons/svg/book.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/cleric.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

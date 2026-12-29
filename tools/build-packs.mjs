@@ -14,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PACKS } from "./content/foundation.mjs";
+import { artFor } from "./content/art.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const jsonOnly = process.argv.includes("--json");
@@ -60,7 +61,8 @@ for (const pack of PACKS) {
     // document and for each embedded document. Items (and their effects)
     // since 0.1.0; Actors, with their items, and JournalEntries, with their
     // pages, since 0.10.0 (Chapter 8's haunts and the GM's guide).
-    const keyed = keyedDocument(artwork[doc._id] ? { ...doc, img: artwork[doc._id] } : doc, pack.type ?? "Item");
+    const img = artwork[doc._id] ?? artFor(doc);
+    const keyed = keyedDocument(img ? { ...doc, img } : doc, pack.type ?? "Item");
     fs.writeFileSync(path.join(srcDir, file), `${JSON.stringify(keyed, null, 2)}\n`);
   }
   total += pack.docs.length;

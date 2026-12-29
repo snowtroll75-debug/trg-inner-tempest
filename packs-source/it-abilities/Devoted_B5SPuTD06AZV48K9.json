@@ -1,7 +1,7 @@
 {
   "_id": "B5SPuTD06AZV48K9",
   "name": "Devoted",
-  "img": "icons/svg/sun.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/fighter.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

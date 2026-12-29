@@ -1,7 +1,7 @@
 {
   "_id": "mQ4zfBIoPMHjr0TF",
   "name": "Twin Dragon",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/fighter.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

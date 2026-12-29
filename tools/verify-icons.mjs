@@ -1,0 +1,30 @@
+#!/usr/bin/env node
+/**
+ * verify-icons — every feat, spell and ability in the built packs shows the
+ * core's artwork in this book's hue (Graham, 29 December 2026).
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { artFor, CLASS_ART } from "./content/art.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ID = JSON.parse(fs.readFileSync(path.join(ROOT, "module.json"), "utf8")).id;
+let checks = 0;
+const failures = [];
+const ok = (label, c, d = "") => { checks += 1; if (!c) failures.push(`${label}${d ? ` — ${d}` : ""}`); };
+const src = path.join(ROOT, "packs-source");
+const docs = fs.readdirSync(src).flatMap((p) => fs.readdirSync(path.join(src, p)).map((f) => JSON.parse(fs.readFileSync(path.join(src, p, f), "utf8"))));
+const dressed = docs.filter((d) => ["feat", "spell", "ability"].includes(d.type));
+const base = `modules/${ID}/assets/`;
+
+ok("A1 there are some", dressed.length > 100, String(dressed.length));
+ok("A2 each has this book's picture", dressed.every((d) => d.img.startsWith(base)), dressed.filter((d) => !d.img.startsWith(base)).map((d) => `${d.name}: ${d.img}`).slice(0, 5).join("; "));
+ok("A3 each picture is shipped", dressed.every((d) => fs.existsSync(path.join(ROOT, d.img.replace(`modules/${ID}/`, "")))));
+ok("A4 …the one the rule gives", dressed.every((d) => d.img === artFor(d)), dressed.filter((d) => d.img !== artFor(d)).map((d) => d.name).slice(0, 5).join("; "));
+ok("A5 a feat's is its category's", dressed.filter((d) => d.type === "feat").every((d) => d.img === `${base}feats/${d.system.category.toLowerCase()}.png`));
+ok("A6 every class with abilities has a picture", dressed.filter((d) => d.type === "ability" && d.system.sourceClass).every((d) => CLASS_ART[d.system.sourceClass]));
+ok("A7 anything else is left alone", artFor({ type: "weapon", system: {} }) === null);
+
+if (failures.length) { console.log(`verify-icons: ${checks} checks — ${failures.length} FAILED`); for (const f of failures) console.log(`  ✗ ${f}`); process.exit(1); }
+console.log(`verify-icons: ${checks} checks — all green (${dressed.length} entries).`);

@@ -1,7 +1,7 @@
 {
   "_id": "C3s90ZI31Wd9tbbX",
   "name": "Oath of Fealty",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/crusader.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

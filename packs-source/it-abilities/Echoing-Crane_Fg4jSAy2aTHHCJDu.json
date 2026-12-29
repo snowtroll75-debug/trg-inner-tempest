@@ -1,7 +1,7 @@
 {
   "_id": "Fg4jSAy2aTHHCJDu",
   "name": "Echoing Crane",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/fighter.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

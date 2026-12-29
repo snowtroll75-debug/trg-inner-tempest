@@ -1,7 +1,7 @@
 {
   "_id": "E1m0tWItGbzSLHgz",
   "name": "Flickering Flame",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/fighter.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

@@ -1,7 +1,7 @@
 {
   "_id": "zSvPvQtGwDw3AyeS",
   "name": "Steel Viper",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/fighter.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

@@ -1,7 +1,7 @@
 {
   "_id": "ThFZ467dM9rnj9n5",
   "name": "Oath of Honour",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/crusader.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

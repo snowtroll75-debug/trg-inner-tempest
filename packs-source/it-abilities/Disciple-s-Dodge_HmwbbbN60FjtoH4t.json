@@ -1,7 +1,7 @@
 {
   "_id": "HmwbbbN60FjtoH4t",
   "name": "Disciple's Dodge",
-  "img": "icons/svg/book.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/fighter.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

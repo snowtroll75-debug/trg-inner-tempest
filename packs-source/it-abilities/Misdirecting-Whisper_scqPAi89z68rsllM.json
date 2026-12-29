@@ -1,7 +1,7 @@
 {
   "_id": "scqPAi89z68rsllM",
   "name": "Misdirecting Whisper",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/rogue.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

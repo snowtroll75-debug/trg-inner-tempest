@@ -1,7 +1,7 @@
 {
   "_id": "lqU0Qeihlt1aQ0To",
   "name": "Unseen Assault",
-  "img": "icons/svg/book.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/rogue.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

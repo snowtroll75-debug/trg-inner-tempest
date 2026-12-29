@@ -1,7 +1,7 @@
 {
   "_id": "mst5O69B9WwWtD8q",
   "name": "Living Lantern",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/feats/racial.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",

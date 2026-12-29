@@ -1,7 +1,7 @@
 {
   "_id": "MdJJ1ybUUc5ta4EM",
   "name": "Dread Wolf",
-  "img": "icons/svg/aura.svg",
+  "img": "modules/trg-inner-tempest/assets/classes/fighter.png",
   "type": "ability",
   "system": {
     "source": "Inner Tempest",
