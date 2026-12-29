@@ -28,6 +28,8 @@ const races = docs.filter((d) => d.type === "race" && d.system?.category === "Ra
 ok("A8 every race has its own portrait, and it is shipped", races.length === 4 && races.every((d) => d.img === `${base}races/${d.name.toLowerCase()}.png` && fs.existsSync(path.join(ROOT, d.img.replace(`modules/${ID}/`, "")))), races.map((d) => `${d.name}: ${d.img}`).join("; "));
 const classes = docs.filter((d) => d.type === "class" && d.name !== "Dragon Companion");
 ok("A9 every class has its own portrait, and it is shipped", classes.length === 5 && classes.every((d) => d.img === `${base}class-portraits/${d.name.toLowerCase()}.png` && fs.existsSync(path.join(ROOT, d.img.replace(`modules/${ID}/`, "")))), classes.map((d) => `${d.name}: ${d.img}`).join("; "));
+const backgrounds = docs.filter((d) => d.type === "background");
+ok("A10 each background has its own portrait, and it is shipped", backgrounds.length === 11 && backgrounds.filter((d) => d.img.startsWith(`${base}backgrounds/`) && fs.existsSync(path.join(ROOT, d.img.replace(`modules/${ID}/`, "")))).length === 11 && new Set(backgrounds.map((d) => d.img)).size === 11, backgrounds.map((d) => `${d.name}: ${d.img}`).join("; "));
 ok("A7 anything else is left alone", artFor({ type: "weapon", system: {} }) === null);
 
 if (failures.length) { console.log(`verify-icons: ${checks} checks — ${failures.length} FAILED`); for (const f of failures) console.log(`  ✗ ${f}`); process.exit(1); }

@@ -1,7 +1,7 @@
 {
   "_id": "UntOcRSAEPbc65cx",
   "name": "Elemental Guardian",
-  "img": "icons/svg/book.svg",
+  "img": "modules/trg-inner-tempest/assets/backgrounds/elemental-guardian.png",
   "type": "background",
   "system": {
     "source": "Inner Tempest",

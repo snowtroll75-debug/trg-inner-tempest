@@ -1,7 +1,7 @@
 {
   "_id": "MDgPQUNkEajKVDYy",
   "name": "Chi Scholar",
-  "img": "icons/svg/book.svg",
+  "img": "modules/trg-inner-tempest/assets/backgrounds/chi-scholar.png",
   "type": "background",
   "system": {
     "source": "Inner Tempest",

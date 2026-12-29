@@ -1,7 +1,7 @@
 {
   "_id": "ko5RyVX2w82lGgTY",
   "name": "Spirit Warrior",
-  "img": "icons/svg/book.svg",
+  "img": "modules/trg-inner-tempest/assets/backgrounds/spirit-warrior.png",
   "type": "background",
   "system": {
     "source": "Inner Tempest",
